@@ -1,0 +1,146 @@
+================================================================================
+RENDER.COM DEPLOYMENT - QUICK START CHECKLIST
+================================================================================
+
+STEP 1: PUSH CODE TO GITHUB
+-----------------------------
+1. Initialize Git (if not done):
+   git init
+   git add .
+   git commit -m "Initial commit - Market Trifecta Dashboard"
+
+2. Create GitHub repository:
+   - Go to: https://github.com/new
+   - Name it: market-trifecta-dashboard (or any name)
+   - Click "Create repository"
+
+3. Push code:
+   git remote add origin https://github.com/YOUR_USERNAME/market-trifecta-dashboard.git
+   git branch -M main
+   git push -u origin main
+
+   (Replace YOUR_USERNAME with your GitHub username)
+
+
+STEP 2: SIGN UP / LOG IN TO RENDER
+------------------------------------
+- Go to: https://render.com
+- Click "Get Started for Free" or "Sign In"
+- Sign up with GitHub (recommended - easiest)
+
+
+STEP 3: CREATE WEB SERVICE
+----------------------------
+1. Click "New +" → "Web Service"
+2. Connect your GitHub account (if not already)
+3. Find and select your repository
+4. Click "Connect"
+
+
+STEP 4: CONFIGURE (Using render.yaml - EASIEST)
+-------------------------------------------------
+Render will auto-detect your render.yaml file!
+
+Just verify these settings:
+- Name: market-tone-dashboard (or any name)
+- Region: Choose closest to you
+- Branch: main
+
+Then:
+1. Go to "Environment" tab
+2. Click "Add Environment Variable"
+3. Key: FRED_API_KEY
+4. Value: (paste your actual FRED API key here)
+5. Click "Save Changes"
+
+
+STEP 5: DEPLOY
+---------------
+1. Click "Create Web Service" at the bottom
+2. Watch the build logs (takes 5-10 minutes)
+3. Wait for "Live" status
+
+
+STEP 6: ACCESS YOUR APP
+------------------------
+Once deployed:
+- Render gives you a URL like: https://market-tone-dashboard.onrender.com
+- Click it or copy to browser
+- Your app is live! 🎉
+
+
+================================================================================
+MANUAL CONFIGURATION (If not using render.yaml)
+================================================================================
+
+If Render doesn't auto-detect render.yaml, configure manually:
+
+1. Build Command:
+   pip install -r requirements.txt && npm install && npm run build
+
+2. Start Command:
+   python api_server_production.py
+
+3. Environment: Python 3
+
+4. Environment Variables:
+   - Add: FRED_API_KEY = (your key)
+
+
+================================================================================
+UPDATING YOUR DEPLOYMENT
+================================================================================
+
+After making code changes:
+
+1. Commit and push:
+   git add .
+   git commit -m "Your update message"
+   git push origin main
+
+2. Render automatically:
+   - Detects the push
+   - Starts new build
+   - Deploys updated version
+
+
+================================================================================
+TROUBLESHOOTING
+================================================================================
+
+Problem: Build fails
+Solution: Check build logs in Render dashboard for errors
+
+Problem: Service crashes
+Solution: Check logs, verify FRED_API_KEY is set
+
+Problem: Frontend doesn't load
+Solution: Check that npm run build completed in logs
+
+Problem: Service goes to sleep
+Solution: Free tier sleeps after 15 min inactivity - normal behavior
+
+
+================================================================================
+IMPORTANT FILES TO HAVE IN GITHUB
+================================================================================
+
+✅ api_server_production.py  (Production server)
+✅ requirements.txt           (Python dependencies)
+✅ package.json              (Node.js dependencies)
+✅ render.yaml               (Render configuration - optional but helpful)
+✅ src/                      (React source code)
+✅ ingestion/                (Python modules)
+✅ scoring/                  (Python modules)
+✅ utils/                    (Python utilities)
+
+❌ .env file                 (Don't commit - contains API key!)
+
+
+================================================================================
+FOR DETAILED INSTRUCTIONS
+================================================================================
+
+See: RENDER_DEPLOYMENT.md
+
+================================================================================

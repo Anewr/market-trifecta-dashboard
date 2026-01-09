@@ -1,0 +1,32 @@
+# API Server (FastAPI)
+fastapi>=0.104.0,<1.0
+uvicorn[standard]>=0.24.0,<1.0
+pydantic>=2.0.0,<3.0
+
+# Legacy UI (optional - can be removed if not needed)
+# streamlit>=1.32,<2.0
+
+# Data handling
+pandas>=2.1,<3.0
+numpy>=1.26,<2.0
+
+# Visualization (optional but recommended)
+plotly>=5.18,<6.0
+
+# APIs & ingestion
+fredapi>=0.5,<1.0
+requests>=2.31,<3.0
+beautifulsoup4>=4.12,<5.0
+yfinance>=0.2,<1.0
+
+# SSL certificates (required by utils/config.py)
+certifi>=2023.0.0
+
+# Dates & time handling
+python-dateutil>=2.9,<3.0
+
+# File formats (optional, but useful)
+pyyaml>=6.0,<7.0
+
+# Environment variables
+python-dotenv>=1.0.0

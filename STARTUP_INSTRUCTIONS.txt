@@ -1,0 +1,205 @@
+================================================================================
+MACRO MARKET TONE SCORING DASHBOARD - STARTUP INSTRUCTIONS
+================================================================================
+
+All packages installed successfully!
+
+================================================================================
+RESTARTING THE APPLICATION (QUICK REFERENCE)
+================================================================================
+
+When you come back to restart the application after shutting it down:
+
+STEP 1 - Open Terminal 1 (Python API Server):
+-----------------------------------------------
+1. Open PowerShell or Command Prompt
+2. Navigate to the project directory:
+   cd "C:\Users\anewr\Documents\Intra Capital\programs\market_trifecta_react"
+
+3. Activate the virtual environment:
+   .\venv\Scripts\Activate.ps1
+   
+   (You should see "(venv)" appear in your prompt)
+
+4. Start the API server:
+   python api_server.py
+   
+   You should see: "Uvicorn running on http://0.0.0.0:8000"
+   Leave this terminal running!
+
+
+STEP 2 - Open Terminal 2 (React Frontend):
+--------------------------------------------
+1. Open a NEW PowerShell or Command Prompt window
+2. Navigate to the project directory:
+   cd "C:\Users\anewr\Documents\Intra Capital\programs\market_trifecta_react"
+
+3. Start the React development server:
+   npm run dev
+   
+   You should see: "Local: http://localhost:3000/"
+   Leave this terminal running!
+
+
+STEP 3 - Open Your Browser:
+-----------------------------
+Navigate to: http://localhost:3000
+
+The application should now be running!
+
+
+ALTERNATIVE - Using Batch Files (Windows):
+-------------------------------------------
+For an easier restart, you can double-click these batch files:
+
+1. Double-click: start_app.bat
+   (This starts the Python API server)
+
+2. Double-click: start_react.bat
+   (This starts the React frontend - double-click in a NEW window or wait for first one)
+
+Then open http://localhost:3000 in your browser.
+
+
+IMPORTANT NOTES:
+- Keep BOTH terminals open while using the application
+- The Python API server runs on port 8000 (backend)
+- The React app runs on port 3000 (frontend)
+- Press Ctrl+C in either terminal to stop that server
+- You only need to run "npm install" ONCE (unless you add new packages)
+
+================================================================================
+WHAT WAS THE PROBLEM?
+================================================================================
+
+The virtual environment was pointing to the wrong project path 
+(`market_tone` instead of `market_trifecta_react`). This can happen if:
+
+- The project was renamed or moved
+- The venv was created in a different location
+- The venv was copied from another project
+
+================================================================================
+WHAT I DID
+================================================================================
+
+1. Removed the old virtual environment
+2. Created a new virtual environment in the correct location
+3. Installed all dependencies from requirements.txt
+
+================================================================================
+NEXT STEPS - HOW TO START THE APPLICATION
+================================================================================
+
+You can now:
+
+1. Start the Python API server:
+   
+   In PowerShell:
+   .\venv\Scripts\Activate.ps1
+   python api_server.py
+   
+   The API will run on http://localhost:8000
+
+2. In a NEW terminal window, start the React frontend:
+   
+   (Only run "npm install" once if you haven't already)
+   npm install
+   
+   npm run dev
+   
+   The React app will run on http://localhost:3000
+
+3. Open your browser and navigate to:
+   http://localhost:3000
+
+================================================================================
+QUICK START COMMANDS (Copy and paste these)
+================================================================================
+
+TERMINAL 1 - Python API Server:
+--------------------------------
+cd "C:\Users\anewr\Documents\Intra Capital\programs\market_trifecta_react"
+.\venv\Scripts\Activate.ps1
+python api_server.py
+
+
+TERMINAL 2 - React Frontend:
+-----------------------------
+cd "C:\Users\anewr\Documents\Intra Capital\programs\market_trifecta_react"
+npm install
+npm run dev
+
+================================================================================
+ENVIRONMENT VARIABLES
+================================================================================
+
+Make sure you have a .env file in the root directory with:
+
+FRED_API_KEY=your_fred_api_key_here
+
+================================================================================
+PRODUCTION DEPLOYMENT (Single Process Mode)
+================================================================================
+
+To run the application in production mode (single process, optimized):
+
+STEP 1 - Build the React Frontend:
+-----------------------------------
+npm run build
+
+(This creates a dist/ folder with optimized production files)
+
+STEP 2 - Start Production Server:
+----------------------------------
+.\venv\Scripts\Activate.ps1
+python api_server_production.py
+
+OR simply double-click: start_production.bat
+
+STEP 3 - Open Browser:
+-----------------------
+Navigate to: http://localhost:8000
+
+The app now runs in a SINGLE process on port 8000 (both frontend and backend).
+
+ADVANTAGES OF PRODUCTION MODE:
+- Single process (easier to manage)
+- Optimized and minified code
+- No need to run two separate terminals
+- Better performance
+- Ready for deployment to servers or cloud
+
+================================================================================
+PACKAGING FOR DEPLOYMENT
+================================================================================
+
+To package the application for use outside this coding environment:
+
+QUICK OPTION (Recommended):
+1. Run: npm run build
+2. Run: build_production.bat
+3. Copy the entire project folder to target location
+4. On target machine, install Python and run:
+   pip install -r requirements.txt
+   python api_server_production.py
+
+For more deployment options, see:
+- QUICK_DEPLOYMENT.md - Quick start guide
+- DEPLOYMENT_GUIDE.md - Comprehensive deployment options
+  (Includes: Docker, Cloud platforms, Executables, etc.)
+
+================================================================================
+TROUBLESHOOTING
+================================================================================
+
+If you encounter issues:
+
+1. Make sure the virtual environment is activated before running the API server
+2. Ensure both servers are running (Python API on port 8000, React on port 3000)
+   OR use production mode (single server on port 8000)
+3. Check that FRED_API_KEY is set in your .env file
+4. If port 8000 or 3000 is already in use, stop the conflicting service first
+5. For production mode, make sure you've run "npm run build" first
+
+================================================================================

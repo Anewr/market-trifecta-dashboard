@@ -1,0 +1,33 @@
+# More flexible version requirements (use if requirements.txt fails)
+# API Server (FastAPI)
+fastapi
+uvicorn[standard]
+pydantic>=2.0.0
+
+# Legacy UI (optional - can be removed if not needed)
+# streamlit
+
+# Data handling
+pandas
+numpy
+
+# Visualization (optional but recommended)
+plotly
+
+# APIs & ingestion
+fredapi
+requests
+beautifulsoup4
+yfinance
+
+# SSL certificates (required by utils/config.py)
+certifi
+
+# Dates & time handling
+python-dateutil
+
+# File formats (optional, but useful)
+pyyaml
+
+# Environment variables
+python-dotenv

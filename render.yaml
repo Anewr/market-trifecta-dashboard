@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: market-tone-dashboard
+    env: python
+    # Install both Python and Node.js dependencies, then build React app
+    buildCommand: pip install -r requirements.txt && npm install && npm run build
+    # Start the production server (it will use PORT env var automatically)
+    startCommand: python api_server_production.py
+    # Environment variables
+    envVars:
+      - key: FRED_API_KEY
+        sync: false  # Set this manually in Render dashboard (don't commit API key)
+        required: true
+    # Health check endpoint
+    healthCheckPath: /api/
+    # Free tier plan (or use 'starter' for $7/month with always-on service)
+    plan: free
